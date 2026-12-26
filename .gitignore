@@ -225,3 +225,4 @@ __marimo__/
 .chroma/
 data/*.db
 .DS_Store
+.vscode/
