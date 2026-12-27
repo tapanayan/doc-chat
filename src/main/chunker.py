@@ -6,14 +6,17 @@ def chunk_text(text: str,source: str,chunk_size: int,chunk_overlap: int)->list[C
         c = Chunk(text,source,0)
         return [c]
     else:
-        chunk = text[:chunk_size]
-        c = Chunk(chunk,source,0)
-        chunk_list=[c]
-        remaining_text=text[chunk_size-chunk_overlap:]
-        remaining_chunk_list = chunk_text(remaining_text,source,chunk_size,chunk_overlap)
-        i = 1;
-        for sub_chunk in remaining_chunk_list:
-            sub_chunk.index = i
-            chunk_list.append(sub_chunk)
+        start_index=0
+        end_index=chunk_size
+        i=0
+        chunk_list=[]
+        while 1:
+            chunk_text=text[start_index:end_index]
+            c=Chunk(text=chunk_text,source=source,index=i)
+            chunk_list.append(c)
+            if end_index>=len(text):
+                break
             i+=1
+            start_index=end_index-chunk_overlap
+            end_index=start_index+chunk_size
         return chunk_list
