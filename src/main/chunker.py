@@ -1,5 +1,5 @@
 from domain.models import Chunk
-def chunk_text(text: str,source: str,chunk_size: int,chunk_overlap: int)->list[Chunk]:
+def chunk_text(text: str,source: str,chunk_size: int=100,chunk_overlap: int=20)->list[Chunk]:
     if chunk_size <= chunk_overlap:
         raise ValueError("Chunk size should be more than chunk overlap")
     if len(text) <= chunk_size:
