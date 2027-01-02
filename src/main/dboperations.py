@@ -15,3 +15,12 @@ def saveEmbeddings(chunks: list[Chunk],embeddings: list[list[float]],filename: s
         ids.append(str(chunk.index))
     docchat_collection.add(ids=ids,embeddings=embeddings,metadatas=metadatas,documents=documents)
     print('Filename:',filename,' db save done')
+
+def executeQuery(query_text: str,query_vector: list,max_results: int=5):
+    print('Executing query:',query_text)
+    results = docchat_collection.query(
+    query_embeddings=query_vector,
+    n_results=max_results,  # Number of top matches to return
+    include=["documents", "metadatas", "distances"]  # What data to return
+    )
+    print(results)
