@@ -3,6 +3,7 @@ annotated-types==0.8.0
 anyio==4.16.0
 attrs==26.1.0
 certifi==2026.11.20
+charset-normalizer==3.5.3
 chromadb-client==1.5.9
 click==8.5.1
 fastapi==0.168.5
@@ -40,6 +41,7 @@ python-dateutil==4.0.0
 python-dotenv==1.2.5
 PyYAML==6.0.5
 referencing==0.37.0
+requests==2.34.2
 rpds-py==2026.12.2
 setuptools==81.0.0
 starlette==1.11.2
@@ -47,5 +49,6 @@ tenacity==9.2.1
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
+urllib3==2.8.1
 uvicorn==0.58.0
 wheel==0.48.0
